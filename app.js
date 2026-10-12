@@ -289,16 +289,16 @@ function fmtEUR2(v) {
 
 const ICONS = {
   // Catégories
-  "Liquidités": "🏦",
+  "Cash": "💵",
   "Livrets": "📘",
   "Fonds €": "🛡️",
   "Or": "🥇",
   "SCPI": "🏢",
-  "Obligations (CTO)": "📜",
+  "Obligations": "📜",
   "Immobilier (RP)": "🏠",
   "Immobilier locatif": "🏘️",
   "Actions — PEE": "📈",
-  "Actions — PEA": "📊",
+  "Actions — PEA/AV": "📊",
   "Actions — CTO": "📈",
   "Private Equity (AV)": "🚀",
   "Crowdlending": "🤝",
@@ -321,13 +321,19 @@ const ICONS = {
   // Assurance-vie
   "GMF - Multéo - Adrien": "🛡️",
   "MAAF Vie - Winalto - Adrien": "🛡️",
-  "CARDIF - Lucya - Adrien": "🛡️",
+  "CARDIF - Lucya - Adrien": "🛡️",  
+  "CNP - Lucya - Adrien": "🛡️",
   "Linxea Spirit 2 - Selma - Fonds euros": "🛡️",
   "Linxea Spirit 2 - Selma - SCPI Iroko Zen": "🏢",
   "Linxea Spirit 2 - Selma - Private Equity (Eurazéo, Nexstage)": "🚀",
+  "Linxea Spirit 2 - Selma - Physical Gold": "🥇",
+  "Linxea Spirit 2 - Selma - MSCI World Equal Weight": "📊",
+  "Linxea Spirit 2 - Selma - MSCI World Small Caps": "📊",
+  "Linxea Spirit 2 - Selma - Listed Private Equity": "🚀",
+  "Linxea Spirit 2 - Selma - iShares iBonds Dec 2031": "📜",
 
   // PEA
-  "Boursobank PEA Selma": "📊",
+  "Boursobank PEA Selma - MSCI World": "📊",
   "Trade Republic PEA Adrien - S&P 500": "📊",
   "Trade Republic PEA Adrien - Easy Stoxx 600": "📊",
   "Trade Republic PEA Adrien - Topix": "📊",
