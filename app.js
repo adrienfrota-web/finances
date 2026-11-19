@@ -91,7 +91,7 @@ function normalizeCat_(s) {
 const EMOJI_CATEGORIES = {
   'salaire adrien': '💶',
   'salaire selma': '💶',
-  'revenus assentis': '💼',
+  'Revenus microentreprise': '💼',
   'cpam': '⚕️',
   'caf': '👶',
   'ventes vinted / leboncoin': '🛍️',
@@ -121,7 +121,6 @@ const EMOJI_CATEGORIES = {
   'don asf/mcf pour écoles': '🎗️',
   'prévoyance': '🛟',
   'frais bancaires': '🏦',
-  'assurance et crm assentis': '📇',
   'forfait téléphone': '📱',
   'crèche': '🍼',
   'sport (salle, club…)': '🏋️',
@@ -174,7 +173,7 @@ const CATEGORIES_DEPENSE_GROUPES = {
   'Logement': { icon:'🏠', items:['Charges de copropriété','Electricité','Gaz','Mensualité prêt immobilier','Assurance prêt','Assurance habitation','Bricolage / Travaux','Taxe foncière','Autres (Logement)'] },
   'Transport': { icon:'🚗', items:['Carburant','Train / avion / bus / taxi','Péage','Stationnement','Contraventions','Transports en commun','Entretien, réparations','Assurance auto','Autres (Transport)'] },
   'Impôts': { icon:'🧾', items:['Impôt sur le revenu','Don ASF/MCF pour écoles'] },
-  'Abonnements & cotisations': { icon:'🔁', items:['Prévoyance','Frais bancaires','Assurance et CRM ASSENTIS','Forfait téléphone','Sport (salle, club…)','Cotisations assos / organisations politiques','Denier du culte / paroisse'] },
+  'Abonnements & cotisations': { icon:'🔁', items:['Prévoyance','Frais bancaires','Forfait téléphone','Sport (salle, club…)','Cotisations assos / organisations politiques','Denier du culte / paroisse'] },
   'Alimentation': { icon:'🛒', items:['Fruits et légumes','Viande / oeufs','Fromage et produits laitiers','Épicerie (pâtes, riz, pizzas, conserves)','Alcool','Boissons','Sucré','Apéritif'] },
   'Enfants': { icon:'👶', items:['Crèche','Nourriture bébé (lait, petits pots)','Couches bébé','Equipement/habits bébé'] },
   'Santé': { icon:'⚕️', items:['Médecin','Pharmacie','Hôpital','Dentiste / lunettes / spécialistes','Kiné / Ostéo','Remboursement Mutuelle','Autres divers (Santé)'] },
@@ -186,7 +185,7 @@ const CATEGORIES_DEPENSE_GROUPES = {
 };
 
 const CATEGORIES_REVENU = [
-  'Salaire Adrien','Salaire Selma','Revenus ASSENTIS','CPAM','CAF',
+  'Salaire Adrien','Salaire Selma','Revenus microentreprise','CPAM','CAF',
   'Ventes Vinted / Leboncoin','Remboursement prêt étudiant','Cadeaux',
   'Tickets restaurant','Cheques CESU','Autres revenus'
 ];
