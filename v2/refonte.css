@@ -1,0 +1,44 @@
+/* Refonte visuelle : se superpose à style.css sans le modifier */
+.rf-card{margin:18px 24px 0;padding:14px;background:var(--ink-2);border:1px solid var(--line);border-radius:14px}
+.rf-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rf-muted{color:var(--paper-dim);font-size:11.5px}
+.rf-donut{display:flex;align-items:center;gap:14px}
+.rf-donut svg{width:150px;height:150px;flex-shrink:0}
+.rf-legend{flex:1;font-size:12px;line-height:1.9;min-width:0}
+.rf-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.rf-gauge{height:10px;background:var(--ink-3);border-radius:5px;position:relative;margin:10px 0 6px}
+.rf-gauge b{display:block;height:100%;border-radius:5px}
+.rf-gauge em{position:absolute;top:-3px;width:2px;height:16px;background:var(--paper)}
+.rf-note{margin-top:10px;font-size:12.5px;line-height:1.4}
+
+/* Budget */
+.rf-total{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end;text-align:center;margin-top:10px}
+.rf-total span{display:block;border-radius:6px 6px 0 0;background:#3A4470}
+.rf-total .cur span{background:var(--brass)}
+.rf-group{cursor:pointer}
+.rf-group .rf-name{font-weight:600;font-size:14px}
+.rf-months{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:12px}
+.rf-bar{height:6px;background:var(--ink-3);border-radius:3px;margin-top:4px;position:relative}
+.rf-bar b{display:block;height:100%;border-radius:3px;background:#7F8AC4}
+.rf-bar em{position:absolute;top:-2px;width:2px;height:10px;background:var(--paper)}
+.rf-months .cur{color:var(--brass);font-weight:700}
+.rf-months .cur b{background:var(--brass)}
+.rf-detail{display:none;margin-top:12px;border-top:1px solid var(--line)}
+.rf-group.open .rf-detail{display:block}
+.rf-group.open .rf-chevron{transform:rotate(180deg)}
+.rf-chevron{display:inline-block;color:var(--paper-dim);margin-left:6px}
+.rf-line{padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.rf-line:last-child{border-bottom:none}
+.rf-line .rf-months{margin-top:4px;font-size:11px;grid-template-columns:1fr 1fr 1fr 1.5fr;gap:4px;text-align:right;white-space:nowrap}
+
+/* Historique */
+.rf-day{display:flex;justify-content:space-between;padding:18px 0 4px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--paper-dim);text-transform:uppercase;letter-spacing:.08em}
+.rf-daycard{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+
+/* Objectifs : frise */
+#roadmap-container .section-title{position:relative;padding-left:44px}
+#roadmap-container .section-title::before{content:'';position:absolute;left:24px;bottom:11px;width:9px;height:9px;border-radius:50%;background:var(--brass)}
+#roadmap-container .roadmap-item{margin:0 24px 10px 28px;padding:12px;background:var(--ink-2);border:1px solid var(--line);border-left:2px solid var(--brass);border-radius:0 12px 12px 0;flex-wrap:wrap}
+#roadmap-container .roadmap-input{flex-basis:100%}
+#roadmap-container .roadmap-select{margin-right:auto}
+.rf-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass);align-self:center}
