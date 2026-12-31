@@ -1,7 +1,8 @@
 // Refonte visuelle : chargé APRÈS app.js, remplace uniquement l'affichage.
 // Aucune écriture ni appel API supplémentaire.
 (function () {
-  var COULEURS = ['#C9A227','#6FA287','#E2725B','#7F9BE0','#B48AD9','#5FB7C4','#D98CA6','#A3B86C','#8E94AD'];
+  var COULEURS = ['#C9A227','#6FA287','#E2725B','#7F9BE0','#B48AD9','#5FB7C4','#D98CA6','#A3B86C','#8E94AD',
+    '#E0A458','#4E9A8E','#B5655A','#5C6FB8','#D9D27A','#9C6B9E'];
   var esc = escapeHtml_;
   function num(v) { var n = Number(v); return isNaN(n) ? 0 : n; }
 
@@ -12,19 +13,15 @@
       .sort(function (a, b) { return num(b.montant) - num(a.montant); });
     var total = lignes.reduce(function (s, l) { return s + num(l.montant); }, 0);
     if (!total) return '';
-    if (lignes.length > COULEURS.length) {
-      var reste = lignes.slice(COULEURS.length - 1).reduce(function (s, l) { return s + num(l.montant); }, 0);
-      lignes = lignes.slice(0, COULEURS.length - 1).concat([{ placement: 'Autres', montant: reste }]);
-    }
     var cumul = 0, arcs = '', legende = '';
     lignes.forEach(function (l, i) {
       var p = num(l.montant) / total * 100;
-      arcs += '<circle cx="21" cy="21" r="15.9155" fill="none" stroke-width="5" stroke="' + COULEURS[i] +
+      arcs += '<circle cx="21" cy="21" r="15.9155" fill="none" stroke-width="5" stroke="' + COULEURS[i % COULEURS.length] +
         '" stroke-dasharray="' + Math.max(p - 0.4, 0.2) + ' ' + (100 - Math.max(p - 0.4, 0.2)) +
         '" stroke-dashoffset="' + (25 - cumul) + '"/>';
       cumul += p;
-      legende += '<div class="rf-row"><span><i style="background:' + COULEURS[i] + '"></i>' + iconFor(l.placement) + ' ' + esc(l.placement) +
-        '</span><span class="rf-muted">' + Math.round(p) + '%</span></div>';
+      legende += '<div class="rf-leg"><span><i style="background:' + COULEURS[i % COULEURS.length] + '"></i>' + iconFor(l.placement) + ' ' + esc(l.placement) +
+        '</span><span class="rf-amount">' + fmtEUR(l.montant) + '</span><span class="rf-pct">' + Math.round(p) + '%</span></div>';
     });
     return '<div class="rf-card rf-donut" style="margin-top:0;margin-bottom:8px;flex-direction:column">' +
       '<svg viewBox="0 0 42 42" role="img" aria-label="Répartition du patrimoine">' + arcs +
@@ -54,7 +51,7 @@
       '<div class="rf-gauge"><b style="width:' + (liquide / max * 100) + '%;background:' + couleur + '"></b>' +
       '<em style="left:calc(' + (cible / max * 100) + '% - 2px)"></em></div>' +
       '<div class="rf-row rf-muted"><span>Cash + livrets ' + fmtEUR(liquide) + '</span><span>Cible ' + fmtEUR(cible) + '</span></div>' +
-      '<div class="rf-note">' + esc(data.note) + '</div></div>';
+      '</div>';
   }
 
   var comptesOrigine = renderComptesEcran;
@@ -63,7 +60,8 @@
     try {
       var j = jauge(data);
       if (j) document.getElementById('accueil-note-container').innerHTML = j;
-      document.getElementById('allocation-container').insertAdjacentHTML('afterbegin', anneau(data));
+      var a = anneau(data);
+      if (a) document.getElementById('allocation-container').innerHTML = a;
     } catch (e) { document.getElementById('loading-tag').textContent = '⚠ refonte: ' + e.message; }
   };
 
