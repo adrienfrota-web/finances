@@ -7,7 +7,41 @@ window.onerror = function(msg) {
 // CONFIGURATION API — Apps Script backend
 // ============================================================
 const API_BASE_URL = 'https://script.google.com/macros/s/AKfycby8xjgcmphN3uhq7TbXwRaai2xsrNroM8wMetaQpmKOsprC0hjLZ9WPvdsokGIAHsC3/exec';
-const API_TOKEN = 'ezafzgerhgerdsfefe4fef4e5de5dfef74ezDF634EFCE879E';
+// Le jeton n'est JAMAIS écrit dans le code (dépôt public) : il est saisi une fois
+// sur chaque appareil, puis gardé dans son stockage local.
+const CLE_JETON = 'finances_api_token';
+function lireJeton() {
+  try { return localStorage.getItem(CLE_JETON) || ''; } catch (e) { return ''; }
+}
+
+function demanderJeton(message) {
+  if (document.getElementById('jeton-overlay')) return;
+  const voile = document.createElement('div');
+  voile.id = 'jeton-overlay';
+  voile.className = 'jeton-overlay';
+  voile.innerHTML = '<form class="jeton-carte"><strong>🔑 Jeton d\'accès</strong>' +
+    '<p></p><input type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ton jeton">' +
+    '<button type="submit">Enregistrer</button><button type="button">Annuler</button></form>';
+  voile.querySelector('p').textContent = message || 'Il reste enregistré sur cet appareil.';
+  voile.querySelector('form').onsubmit = function(e) {
+    e.preventDefault();
+    const valeur = voile.querySelector('input').value.trim();
+    if (!valeur) return;
+    try { localStorage.setItem(CLE_JETON, valeur); } catch (err) {
+      voile.querySelector('p').textContent = 'Stockage impossible (navigation privée ?).';
+      return;
+    }
+    location.reload();
+  };
+  voile.querySelector('button[type="button"]').onclick = function() { voile.remove(); };
+  document.body.appendChild(voile);
+}
+
+// Si le serveur refuse le jeton, on propose de le ressaisir.
+function erreurApi_(message) {
+  if (/token|jeton|unauthori|non autoris/i.test(message || '')) demanderJeton('Jeton refusé par le serveur. Saisis le bon.');
+  return new Error(message || 'Erreur API');
+}
 
 function fetchJSON_(url, options) {
   return fetch(url, options)
@@ -24,14 +58,16 @@ function fetchJSON_(url, options) {
 
 function apiGet(action, extraParams, tentative) {
   tentative = tentative || 1;
-  let url = API_BASE_URL + '?action=' + encodeURIComponent(action) + '&token=' + encodeURIComponent(API_TOKEN);
+  const jeton = lireJeton();
+  if (!jeton) { demanderJeton(); return Promise.reject(new Error('Jeton manquant')); }
+  let url = API_BASE_URL + '?action=' + encodeURIComponent(action) + '&token=' + encodeURIComponent(jeton);
   if (extraParams) {
     Object.keys(extraParams).forEach(function(k) {
       url += '&' + encodeURIComponent(k) + '=' + encodeURIComponent(extraParams[k]);
     });
   }
   return fetchJSON_(url).then(function(json) {
-    if (!json.success) throw new Error(json.error || 'Erreur API');
+    if (!json.success) throw erreurApi_(json.error);
     return json.data;
   }).catch(function(err) {
     // Lecture seule : sans risque à rejouer, on retente une fois automatiquement
@@ -48,13 +84,15 @@ function apiGet(action, extraParams, tentative) {
 }
 
 function apiPost(action, payload) {
-  const body = Object.assign({}, payload, { token: API_TOKEN });
+  const jeton = lireJeton();
+  if (!jeton) { demanderJeton(); return Promise.reject(new Error('Jeton manquant')); }
+  const body = Object.assign({}, payload, { token: jeton });
   return fetchJSON_(API_BASE_URL + '?action=' + encodeURIComponent(action), {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify(body)
   }).then(function(json) {
-    if (!json.success) throw new Error(json.error || 'Erreur API');
+    if (!json.success) throw erreurApi_(json.error);
     return json.data;
   }).catch(function(err) {
     // Écriture : JAMAIS de retry automatique ici. Le diagnostic précédent a montré qu'une

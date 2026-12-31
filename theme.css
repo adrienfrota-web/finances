@@ -39,3 +39,11 @@
 [data-theme="clair"] .chip{width:78px}
 [data-theme="clair"] .note-field{flex:none}
 [data-theme="clair"] :is(.rf-donut svg circle,.rf-legend i){filter:brightness(.82)}
+
+/* Saisie du jeton */
+.key-btn{margin-left:0}
+.jeton-overlay{position:fixed;inset:0;z-index:10000;background:rgba(5,7,15,.75);display:flex;align-items:center;justify-content:center;padding:24px}
+.jeton-carte{width:100%;max-width:340px;background:var(--ink-2);color:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.jeton-carte p{margin:0;font-size:13px;color:var(--paper-dim)}
+.jeton-carte input,.jeton-carte button{font:600 14px 'Inter',sans-serif;border-radius:10px;padding:12px;border:1px solid var(--line);background:transparent;color:var(--paper)}
+.jeton-carte button[type=submit]{background:var(--brass);color:var(--ink)}

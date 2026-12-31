@@ -13,6 +13,11 @@
   <link rel="apple-touch-icon" href="icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="refonte.css">
+  <link rel="stylesheet" href="theme.css">
+  <script>
+    try { if (localStorage.getItem('finances_theme') === 'clair') document.documentElement.setAttribute('data-theme', 'clair'); } catch (e) {}
+  </script>
   <title>Finances</title>
 </head>
 <body>
@@ -23,7 +28,7 @@
 
   
   <div class="device">
-    <div class="statusbar"><span id="loading-tag">chargement...</span></div>
+    <div class="statusbar"><span id="loading-tag">chargement...</span><button type="button" class="theme-btn" id="theme-btn"></button><button type="button" class="theme-btn key-btn" onclick="demanderJeton()" aria-label="Changer le jeton d'accès">🔑</button></div>
 
     
     <!-- ÉCRAN 1 : COMPTES (vue d'ensemble) -->
@@ -157,6 +162,7 @@
 </div>
 
   <script src="app.js"></script>
+  <script src="refonte.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
