@@ -6,7 +6,7 @@
   function appliquerTheme(clair) {
     if (clair) racine.setAttribute('data-theme', 'clair'); else racine.removeAttribute('data-theme');
     boutonTheme.textContent = clair ? '🌙 Sombre' : '☀️ Clair';
-    document.querySelector('meta[name="theme-color"]').content = clair ? '#F6F1E7' : '#05070f';
+    document.querySelector('meta[name="theme-color"]').content = clair ? '#E8DDC8' : '#05070f';
   }
   boutonTheme.onclick = function () {
     var clair = racine.getAttribute('data-theme') !== 'clair';
