@@ -75,7 +75,8 @@
   </div>
 
   <div class="amount-input-wrap">
-    <input class="amount-input" type="text" inputmode="decimal" id="input-montant" placeholder="0,00">
+    <input class="amount-input" type="text" inputmode="decimal" id="input-montant" placeholder="0,00" autocomplete="off" oninput="majTotalMontant()">
+      <div class="somme-ligne"><button type="button" class="somme-plus" onclick="ajouterPlus()" aria-label="Ajouter un montant">+</button><span id="somme-total" aria-live="polite"></span></div>
     <div class="currency-tag">EUROS</div>
   </div>
 

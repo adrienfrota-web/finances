@@ -468,6 +468,7 @@ function nouvelleSaisie() {
   modeEdition = false;
   saisieState = { type: 'Dépense', groupe: '', categorie: '' };
   document.getElementById('input-montant').value = '';
+  majTotalMontant();
   document.getElementById('input-note').value = '';
   document.getElementById('input-date').valueAsDate = new Date();
   setType('Dépense');
@@ -640,13 +641,42 @@ function selectChip(el) {
   saisieState.categorie = el.getAttribute('data-cat');
 }
 
+// Montant ou somme : "2,74+5,2+3,27". Calcul en centimes, sans eval.
+// Retourne NaN si la saisie n'est pas comprise.
+function calculerMontant(texte) {
+  const termes = String(texte).replace(/\s/g, '').replace(/\+$/, '').split('+');
+  let centimes = 0;
+  for (let i = 0; i < termes.length; i++) {
+    if (!/^(\d+([.,]\d{0,2})?|[.,]\d{1,2})$/.test(termes[i])) return NaN;
+    centimes += Math.round(Number(termes[i].replace(',', '.')) * 100);
+  }
+  return centimes / 100;
+}
+
+function majTotalMontant() {
+  const champ = document.getElementById('input-montant');
+  const total = calculerMontant(champ.value);
+  champ.classList.toggle('longue', champ.value.length > 8);
+  document.getElementById('somme-total').textContent =
+    champ.value.indexOf('+') > -1 && !isNaN(total) ? '= ' + total.toFixed(2).replace('.', ',') + ' €' : '';
+}
+
+// Le clavier numérique n'a pas toujours de touche "+"
+function ajouterPlus() {
+  const champ = document.getElementById('input-montant');
+  if (champ.value && !/\+\s*$/.test(champ.value)) champ.value += '+';
+  champ.focus();
+  champ.setSelectionRange(champ.value.length, champ.value.length);
+  majTotalMontant();
+}
+
 function soumettreTransaction() {
-  const montant = document.getElementById('input-montant').value;
+  const total = calculerMontant(document.getElementById('input-montant').value);
   const date = document.getElementById('input-date').value;
   const compte = document.getElementById('input-compte').value;
   const note = document.getElementById('input-note').value;
 
-  if (!montant || Number(String(montant).replace(',', '.')) <= 0) {
+  if (!(total > 0)) {
     alertInline('Indique un montant valide.');
     return;
   }
@@ -660,6 +690,7 @@ function soumettreTransaction() {
   btn.disabled = true;
   btn.textContent = enEdition ? 'Modification...' : 'Enregistrement...';
 
+  const montant = total.toFixed(2).replace('.', ',');
   const payload = { montant: montant, type: saisieState.type, categorie: saisieState.categorie, compte: compte, note: note, date: date };
   if (enEdition) { payload.row = modeEdition.row; payload.id = modeEdition.id; }
 
@@ -686,6 +717,7 @@ function soumettreTransaction() {
 
 function resetSaisieForm() {
   document.getElementById('input-montant').value = '';
+  majTotalMontant();
   document.getElementById('input-note').value = '';
   document.getElementById('input-date').valueAsDate = new Date();
 }
@@ -916,6 +948,7 @@ function ouvrirEditionTransaction(row) {
   });
 
   document.getElementById('input-montant').value = String(t.montant).replace('.', ',');
+  majTotalMontant();
   document.getElementById('input-date').value = t.dateISO || '';
   document.getElementById('input-compte').value = t.compte;
   document.getElementById('input-note').value = t.note || '';
