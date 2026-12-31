@@ -1,6 +1,20 @@
 // Refonte visuelle : chargé APRÈS app.js, remplace uniquement l'affichage.
 // Aucune écriture ni appel API supplémentaire.
 (function () {
+  // ---------- THÈME clair / sombre, mémorisé sur le téléphone ----------
+  var racine = document.documentElement, boutonTheme = document.getElementById('theme-btn');
+  function appliquerTheme(clair) {
+    if (clair) racine.setAttribute('data-theme', 'clair'); else racine.removeAttribute('data-theme');
+    boutonTheme.textContent = clair ? '🌙 Sombre' : '☀️ Clair';
+    document.querySelector('meta[name="theme-color"]').content = clair ? '#F6F1E7' : '#05070f';
+  }
+  boutonTheme.onclick = function () {
+    var clair = racine.getAttribute('data-theme') !== 'clair';
+    appliquerTheme(clair);
+    try { localStorage.setItem('finances_theme', clair ? 'clair' : 'sombre'); } catch (e) {}
+  };
+  appliquerTheme(racine.getAttribute('data-theme') === 'clair');
+
   var COULEURS = ['#C9A227','#6FA287','#E2725B','#7F9BE0','#B48AD9','#5FB7C4','#D98CA6','#A3B86C','#8E94AD',
     '#E0A458','#4E9A8E','#B5655A','#5C6FB8','#D9D27A','#9C6B9E'];
   var esc = escapeHtml_;
@@ -25,8 +39,8 @@
     });
     return '<div class="rf-card rf-donut" style="margin-top:0;margin-bottom:8px;flex-direction:column">' +
       '<svg viewBox="0 0 42 42" role="img" aria-label="Répartition du patrimoine">' + arcs +
-      '<text x="21" y="21.5" text-anchor="middle" font-size="4.6" font-weight="600" fill="#EDEDF3">' + fmtEUR(total) + '</text>' +
-      '<text x="21" y="25.8" text-anchor="middle" font-size="2.6" fill="#9298B3">réparti</text></svg>' +
+      '<text x="21" y="21.5" text-anchor="middle" font-size="4.6" font-weight="600" style="fill:var(--paper)">' + fmtEUR(total) + '</text>' +
+      '<text x="21" y="25.8" text-anchor="middle" font-size="2.6" style="fill:var(--paper-dim)">réparti</text></svg>' +
       '<div class="rf-legend" style="width:100%">' + legende + '</div></div>';
   }
 
@@ -84,7 +98,7 @@
         return '<div' + cls(i) + '><span style="height:' + Math.max(t, 0) / maxTotal * 70 + 'px"></span>' +
           '<div class="rf-muted">' + esc(labels[i]) + '</div><div>' + fmtEUR(t) + '</div></div>';
       }).join('') + '</div></div>' +
-      '<div class="section-title">' + esc(data.moyenneLabel) + ' · trait blanc</div>';
+      '<div class="section-title">' + esc(data.moyenneLabel) + ' · trait = moyenne</div>';
 
     data.groupes.forEach(function (g) {
       var icone = iconeGroupe(g.nom);
