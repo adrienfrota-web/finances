@@ -517,7 +517,6 @@ function renderComptesEcran(data) {
     // insensible à la casse et aux espaces superflus). Doit rester synchronisé avec
     // COMPTES_NON_MODIFIABLES_ côté Code.gs, qui reste le garde-fou faisant foi.
     const COMPTES_NON_MODIFIABLES = [
-      'bnp joint', 'bourso adrien', 'bourso compte joint', 'bourso raphael',
       'cardif - lucya - adrien', 'linxea spirit 2 - selma - fonds euros',
       'bitcoin', 'ethereum', 'lingotin 20g', 'résidence bellevue',
       'prêt immobilier appartement bellevue', 'mensualité'
@@ -723,6 +722,7 @@ function resetSaisieForm() {
 }
 
 function sauvegarderValeurCompte(el) {
+  if (el.value === el.defaultValue) return; // rien n'a changé : on n'écrit pas
   const nom = el.getAttribute('data-nom');
   const valeur = Number(String(el.value).replace(',', '.'));
   if (isNaN(valeur)) {
