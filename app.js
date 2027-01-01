@@ -224,7 +224,7 @@ const CATEGORIES_DEPENSE_GROUPES = {
 
 const CATEGORIES_REVENU = [
   'Salaire Adrien','Salaire Selma','Revenus microentreprise','CPAM','CAF',
-  'Ventes Vinted / Leboncoin','Remboursement prêt étudiant','Cadeaux',
+  'Ventes Vinted / Leboncoin','Cadeaux',
   'Tickets restaurant','Cheques CESU','Autres revenus'
 ];
 
@@ -234,7 +234,7 @@ const CATEGORIES_REVENU = [
 // cellule Budget!A130, nécessaire pour que les formules SUMIFS du Sheet (qui matchent sur
 // le texte exact de la colonne Catégorie des Transactions) retrouvent bien cette ligne.
 const CATEGORIES_EPARGNE_GROUPES = {
-  'Assurances-vie': { icon:'🛡️', items:['Fonds euros (Cardif Lucya)','Fonds euros (Linxea Spirit 2)','SCPI Iroko Zen','Private Equity Eurazéo','Private Equity Nexstage','Linxea - Physical Gold','Linxea - MSCI World Equal Weight','Linxea - MSCI World Small Caps','Linxea - Listed Private Equity'] },
+  'Assurances-vie': { icon:'🛡️', items:['Fonds euros (Linxea Spirit 2)','SCPI Iroko Zen','Linxea - Physical Gold','Linxea - MSCI World Equal Weight','Linxea - MSCI World Small Caps','Linxea - Listed Private Equity'] },
   'PEA': { icon:'📊', items:['S&P 500 (PEA)','Stoxx 600 (PEA)','Topix (PEA)','Emerging Markets (PEA)','MSCI EMU Small Cap'] },
   'CTO — Actions': { icon:'📈', items:['MSCI ACWI','MSCI World Energy','Edge World Quality','MSCI World Small Caps','LPX Private Equity'] },
   'CTO — Obligations': { icon:'📜', items:['Global Aggregate Bond','€ Corp Bond ','Corp Bond High Yield','€ inflat° linked Gov Bond'] },
@@ -546,12 +546,9 @@ function renderComptesEcran(data) {
   }
 }
 
-function renderCompteSelect(comptesListe) {
-  const compteSelect = document.getElementById('input-compte');
-  compteSelect.innerHTML = (comptesListe || []).map(function(c) { return '<option value="' + c + '">' + c + '</option>'; }).join('');
-  const defaultCompte = (comptesListe || []).find(function(c) { return c.toLowerCase().includes('trade republic'); });
-  if (defaultCompte && !modeEdition) compteSelect.value = defaultCompte;
-}
+// Le choix du compte a été retiré de la saisie : les nouvelles écritures partent en
+// "Non renseigné" ; une écriture modifiée garde son compte d'origine.
+function renderCompteSelect() {}
 
 // Utilisée quand le serveur renvoie l'état complet (après une écriture : transaction ou feuille de route)
 function applyFullData(data) {
@@ -716,6 +713,7 @@ function soumettreTransaction() {
 }
 
 function resetSaisieForm() {
+  document.getElementById('input-compte').value = 'Non renseigné';
   document.getElementById('input-montant').value = '';
   majTotalMontant();
   document.getElementById('input-note').value = '';
