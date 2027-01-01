@@ -71,8 +71,11 @@
 .jeton-carte input,.jeton-carte button{font:600 14px 'Inter',sans-serif;border-radius:10px;padding:12px;border:1px solid var(--line);background:transparent;color:var(--paper)}
 .jeton-carte button[type=submit]{background:var(--brass);color:var(--ink)}
 
-/* Somme dans la saisie */
+/* Somme dans la saisie : bouton + à droite du montant */
+.montant-ligne{position:relative}
+.montant-ligne .amount-input{width:100%;box-sizing:border-box;padding-left:48px;padding-right:48px}
 .amount-input.longue{font-size:30px}
-.somme-ligne{display:flex;justify-content:center;align-items:center;gap:12px;margin:6px 0;min-height:40px}
-.somme-plus{width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--ink-2);color:var(--brass);font-size:22px;cursor:pointer}
+.amount-input.tres-longue{font-size:22px}
+.somme-plus{position:absolute;right:0;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink-2);color:var(--brass);font-size:22px;cursor:pointer}
+.somme-ligne{min-height:22px;text-align:center}
 #somme-total{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:16px;color:var(--brass)}

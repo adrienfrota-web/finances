@@ -654,6 +654,8 @@ function majTotalMontant() {
   const champ = document.getElementById('input-montant');
   const total = calculerMontant(champ.value);
   champ.classList.toggle('longue', champ.value.length > 8);
+  champ.classList.toggle('tres-longue', champ.value.length > 14);
+  champ.scrollLeft = champ.scrollWidth;
   document.getElementById('somme-total').textContent =
     champ.value.indexOf('+') > -1 && !isNaN(total) ? '= ' + total.toFixed(2).replace('.', ',') + ' €' : '';
 }
