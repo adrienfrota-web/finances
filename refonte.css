@@ -44,3 +44,28 @@
 #roadmap-container .roadmap-input{flex-basis:100%}
 #roadmap-container .roadmap-select{margin-right:auto}
 .rf-badge{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass);align-self:center}
+
+/* Bascule Dépenses / Épargne */
+.aj-bascule{display:flex;gap:4px;margin:0 24px 6px;padding:4px;background:var(--ink-3);border-radius:99px}
+.aj-bascule button{flex:1;border:0;border-radius:99px;padding:9px;background:none;color:var(--paper);font:600 13px 'Inter',sans-serif;cursor:pointer}
+.aj-bascule button[aria-pressed="true"]{background:var(--brass);color:var(--ink)}
+.aj-moins{color:var(--coral)}
+.aj-mediane{margin-top:12px;font-size:12.5px}
+/* Courbe */
+#courbe-container svg{display:block;width:100%;margin:6px 0}
+.aj-trait{fill:none;stroke:var(--brass);stroke-width:2.5;stroke-linejoin:round}
+.aj-point{fill:var(--brass)}
+.aj-mois{fill:var(--paper-dim);font-size:11px;text-anchor:middle}
+.aj-zone{fill:transparent;cursor:pointer}
+/* Recherche */
+.aj-recherche{padding:0 24px}
+.aj-recherche input,.aj-recherche select,.aj-recherche button{box-sizing:border-box;min-width:0;background:var(--ink-2);color:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 10px;font:500 13px 'Inter',sans-serif}
+#aj-mots{width:calc(100% - 104px);font-size:16px}
+#aj-ouvrir{width:98px;margin-left:6px;vertical-align:bottom;height:42px;cursor:pointer}
+.aj-filtres[hidden]{display:none}
+.aj-filtres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) ;gap:6px;margin-top:6px}
+.aj-filtres #aj-cat{grid-column:1/-1}
+.aj-filtres button{grid-column:1/-1;color:var(--paper-dim)}
+#aj-resume{font-size:12.5px;color:var(--paper-dim);margin-top:8px}
+#aj-resume strong{color:var(--paper)}
+#budget-container[hidden],#epargne-container[hidden]{display:none}

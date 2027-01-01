@@ -1,4 +1,4 @@
-const CACHE_NAME = 'finances-cache-v11';
+const CACHE_NAME = 'finances-cache-v12';
 const FICHIERS_A_METTRE_EN_CACHE = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const FICHIERS_A_METTRE_EN_CACHE = [
   './refonte.css',
   './theme.css',
   './refonte.js',
+  './ajouts.js',
   './app.js',
   './manifest.json',
   './icon-192.png',
