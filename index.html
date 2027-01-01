@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="refonte.css">
   <link rel="stylesheet" href="theme.css">
   <script>
-    try { if (localStorage.getItem('finances_theme') === 'clair') document.documentElement.setAttribute('data-theme', 'clair'); } catch (e) {}
+    try { var th = localStorage.getItem('finances_theme'); if (th === 'clair' || th === 'foret') document.documentElement.setAttribute('data-theme', th); } catch (e) {}
   </script>
   <title>Finances</title>
 </head>

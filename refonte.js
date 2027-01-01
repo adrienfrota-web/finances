@@ -1,19 +1,27 @@
 // Refonte visuelle : chargé APRÈS app.js, remplace uniquement l'affichage.
 // Aucune écriture ni appel API supplémentaire.
 (function () {
-  // ---------- THÈME clair / sombre, mémorisé sur le téléphone ----------
+  // ---------- THÈME sombre / clair / forêt, mémorisé sur le téléphone ----------
   var racine = document.documentElement, boutonTheme = document.getElementById('theme-btn');
-  function appliquerTheme(clair) {
-    if (clair) racine.setAttribute('data-theme', 'clair'); else racine.removeAttribute('data-theme');
-    boutonTheme.textContent = clair ? '🌙 Sombre' : '☀️ Clair';
-    document.querySelector('meta[name="theme-color"]').content = clair ? '#E8DDC8' : '#05070f';
+  var THEMES = [
+    { id: 'sombre', bouton: '🌙 Sombre', barre: '#05070f' },
+    { id: 'clair', bouton: '☀️ Clair', barre: '#E8DDC8' },
+    { id: 'foret', bouton: '🌲 Forêt', barre: '#10231B' }
+  ];
+  var actuel = 0;
+  function appliquerTheme(i) {
+    actuel = i;
+    if (i) racine.setAttribute('data-theme', THEMES[i].id); else racine.removeAttribute('data-theme');
+    // Le bouton annonce le thème suivant
+    boutonTheme.textContent = THEMES[(i + 1) % THEMES.length].bouton;
+    document.querySelector('meta[name="theme-color"]').content = THEMES[i].barre;
   }
   boutonTheme.onclick = function () {
-    var clair = racine.getAttribute('data-theme') !== 'clair';
-    appliquerTheme(clair);
-    try { localStorage.setItem('finances_theme', clair ? 'clair' : 'sombre'); } catch (e) {}
+    appliquerTheme((actuel + 1) % THEMES.length);
+    try { localStorage.setItem('finances_theme', THEMES[actuel].id); } catch (e) {}
   };
-  appliquerTheme(racine.getAttribute('data-theme') === 'clair');
+  var initial = racine.getAttribute('data-theme');
+  appliquerTheme(Math.max(0, THEMES.map(function (t) { return t.id; }).indexOf(initial)));
 
   var COULEURS = ['#C9A227','#6FA287','#E2725B','#7F9BE0','#B48AD9','#5FB7C4','#D98CA6','#A3B86C','#8E94AD',
     '#E0A458','#4E9A8E','#B5655A','#5C6FB8','#D9D27A','#9C6B9E'];

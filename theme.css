@@ -31,13 +31,36 @@
 [data-theme="clair"] .rf-bar b{background:#A18F6C}
 [data-theme="clair"] .rf-months .cur b{background:#9A7015}
 
-/* Lisibilité du mode clair : 12 px minimum, moins de majuscules espacées */
-[data-theme="clair"] :is(.stat-card .l,.net-label,.section-title,.field-label,.eyebrow,.rf-day){text-transform:none;letter-spacing:0;font-family:'Inter',sans-serif;font-size:13px}
-[data-theme="clair"] :is(.chip-label,.nav-item span,.form-field label,.acc-sub,.roadmap-select,.rf-muted,.rf-pct,.rf-badge,.rf-line .rf-months){font-size:12px}
-[data-theme="clair"] .form-field label{text-transform:none;letter-spacing:0}
-[data-theme="clair"] .nav-item{width:64px}
-[data-theme="clair"] .chip{width:78px}
-[data-theme="clair"] .note-field{flex:none}
+/* ===== Mode forêt : vert sombre et or ===== */
+:root[data-theme="foret"]{
+  color-scheme:dark;
+  --ink:#10231B; --ink-2:#193327; --ink-3:#27483A;
+  --brass:#D4B04A; --brass-soft:#A98B34;
+  --sage:#8FCBA4; --coral:#EE8E72;
+  --paper:#EAF1E6; --paper-dim:#A3B8A8;
+  --line:rgba(234,241,230,.12);
+}
+[data-theme="foret"] body,[data-theme="foret"] .splash,[data-theme="foret"] .device{background:#10231B}
+[data-theme="foret"] :is(.stat-card,.form-field,.segmented,.roadmap-add-input,.roadmap-select,.back-btn,.alloc-bar-bg,.chip-stamp){background:#193327}
+[data-theme="foret"] :is(.rf-card,.rf-daycard,.stat-card,.form-field){border-radius:16px}
+[data-theme="foret"] #roadmap-container .roadmap-item{background:#193327}
+[data-theme="foret"] .chip.active .chip-stamp{background:#2F4A2C}
+[data-theme="foret"] .bottom-nav{background:rgba(25,51,39,.95)}
+[data-theme="foret"] .amount-input::placeholder{color:#4F6B5B}
+[data-theme="foret"] .nav-fab{box-shadow:0 8px 18px -6px rgba(0,0,0,.5),0 0 0 5px #10231B}
+[data-theme="foret"] .stamp-overlay{background:rgba(16,35,27,.86)}
+[data-theme="foret"] .rf-total span{background:#3C6350}
+[data-theme="foret"] .rf-total .cur span{background:#D4B04A}
+[data-theme="foret"] .rf-bar b{background:#5E9E86}
+[data-theme="foret"] .rf-months .cur b{background:#D4B04A}
+
+/* Lisibilité des modes clair et forêt : 12 px minimum, moins de majuscules espacées */
+:is([data-theme="clair"],[data-theme="foret"]) :is(.stat-card .l,.net-label,.section-title,.field-label,.eyebrow,.rf-day){text-transform:none;letter-spacing:0;font-family:'Inter',sans-serif;font-size:13px}
+:is([data-theme="clair"],[data-theme="foret"]) :is(.chip-label,.nav-item span,.form-field label,.acc-sub,.roadmap-select,.rf-muted,.rf-pct,.rf-badge,.rf-line .rf-months){font-size:12px}
+:is([data-theme="clair"],[data-theme="foret"]) .form-field label{text-transform:none;letter-spacing:0}
+:is([data-theme="clair"],[data-theme="foret"]) .nav-item{width:64px}
+:is([data-theme="clair"],[data-theme="foret"]) .chip{width:78px}
+:is([data-theme="clair"],[data-theme="foret"]) .note-field{flex:none}
 [data-theme="clair"] :is(.rf-donut svg circle,.rf-legend i){filter:brightness(.82)}
 
 /* Saisie du jeton */
