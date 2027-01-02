@@ -60,6 +60,9 @@
   --axe:#76513A; --axe-fort:#E3AE6F; --nav-fond:rgba(59,38,27,.95); --fab-ombre:rgba(0,0,0,.5);
 }
 
+:root[data-theme="orange"]{color-scheme:dark;--ink:#6E2F0C;--ink-2:#833B12;--ink-3:#9A4A1C;--brass:#FFC061;--brass-soft:#E89F3F;--sage:#C5EBC0;--coral:#FFD0C4;--paper:#FFF4E8;--paper-dim:#F5D3B8;--line:rgba(255,244,232,.16);--bord:var(--line);--chip-actif:#A6521F;--sur-accent:#5A2508;--indice:#C08660;--axe:#B0622F;--axe-fort:#FFC061;--nav-fond:rgba(131,59,18,.96);--fab-ombre:rgba(0,0,0,.45)}
+:root[data-theme="abricot"]{color-scheme:light;--ink:#FBE7D2;--ink-2:#FFF6EC;--ink-3:#F2D3B2;--brass:#A94800;--brass-soft:#8A3A00;--sage:#33663F;--coral:#A8321F;--paper:#331C0C;--paper-dim:#6F5240;--line:rgba(51,28,12,.13);--bord:#EFD3B5;--chip-actif:#FFDDB5;--sur-accent:#FFF6EC;--indice:#B8977C;--axe:#E5BC93;--axe-fort:#C85A08;--nav-fond:rgba(255,246,236,.95);--fab-ombre:rgba(169,72,0,.45)}
+
 /* Règles communes à tous les thèmes autres que le bleu nuit */
 [data-theme] body,[data-theme] .splash,[data-theme] .device{background:var(--ink)}
 [data-theme] :is(.stat-card,.form-field,.segmented,.roadmap-add-input,.roadmap-select,.back-btn,.alloc-bar-bg,.chip-stamp){background:var(--ink-2)}
