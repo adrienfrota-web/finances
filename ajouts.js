@@ -68,17 +68,14 @@
     var ouverts = Array.prototype.map.call(boiteEpa.querySelectorAll('.rf-group.open'), function (el) { return el.dataset.nom; });
     var labels = data.moisLabels, dernier = labels.length - 1;
     var totaux = labels.map(function (_, i) { return data.groupes.reduce(function (s, g) { return s + num(g.mois[i]); }, 0); });
-    var max = Math.max.apply(null, totaux.concat([1]));
+    var moyenne = data.groupes.reduce(function (s, g) { return s + num(g.moyenne); }, 0);
     function cls(i) { return i === dernier ? ' class="cur"' : ''; }
 
-    var html = '<div class="rf-card" style="margin-top:8px"><div class="rf-muted">Total épargné</div><div class="rf-total">' +
-      totaux.map(function (t, i) {
-        return '<div' + cls(i) + '><span style="height:' + Math.max(t, 0) / max * 70 + 'px"></span>' +
-          '<div class="rf-muted">' + esc(labels[i]) + '</div><div>' + montant(t) + '</div></div>';
-      }).join('') + '</div>' +
+    var html = '<div class="rf-card" style="margin-top:8px"><div class="rf-muted">Total épargné</div>' +
+      rfTotaux(totaux, labels, moyenne, num(data.mediane), montant) +
       '<div class="aj-douze"><div class="rf-muted">Sur ' + data.nbMois + ' mois</div>' +
-      '<div class="rf-row"><span>Médiane</span><strong>' + montant(data.mediane) + '</strong></div>' +
-      '<div class="rf-row"><span>Moyenne</span><strong>' + montant(data.groupes.reduce(function (s, g) { return s + num(g.moyenne); }, 0)) + '</strong></div></div></div>' +
+      '<div class="rf-row aj-med-t"><span>Médiane</span><strong>' + montant(data.mediane) + '</strong></div>' +
+      '<div class="rf-row aj-moy-t"><span>Moyenne</span><strong>' + montant(moyenne) + '</strong></div></div></div>' +
       '<div class="section-title">Par support · moy. sur ' + data.nbMois + ' mois</div>';
 
     data.groupes.forEach(function (g) {

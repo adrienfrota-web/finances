@@ -101,23 +101,32 @@
     return cle ? CATEGORIES_DEPENSE_GROUPES[cle].icon : '➕';
   }
 
+  // Trois barres de totaux, traversées par un trait « moyenne » et un trait « médiane »
+  window.rfTotaux = function (totaux, labels, moyenne, mediane, format) {
+    var HAUTEUR = 110, max = Math.max.apply(null, totaux.concat([moyenne, mediane || 0, 1]));
+    function px(v) { return Math.max(v, 0) / max * HAUTEUR; }
+    var traits = '<u class="aj-moy" style="bottom:' + px(moyenne) + 'px"></u>' +
+      (mediane != null ? '<u class="aj-med" style="bottom:' + px(mediane) + 'px"></u>' : '');
+    return '<div class="rf-total">' + totaux.map(function (t, i) {
+      return '<div' + (i === labels.length - 1 ? ' class="cur"' : '') + '><i class="aj-zone" style="height:' + HAUTEUR + 'px"><span style="height:' + px(t) + 'px"></span>' + traits + '</i>' +
+        '<div class="rf-muted">' + esc(labels[i]) + '</div><div>' + format(t) + '</div></div>';
+    }).join('') + '</div>';
+  };
+
   renderBudget = function (data) {
     var box = document.getElementById('budget-container');
     var ouverts = Array.prototype.map.call(box.querySelectorAll('.rf-group.open'), function (el) { return el.dataset.nom; });
     var labels = data.moisLabels, dernier = labels.length - 1;
     var totaux = labels.map(function (_, i) { return data.groupes.reduce(function (s, g) { return s + num(g.mois[i]); }, 0); });
-    var maxTotal = Math.max.apply(null, totaux.concat([1]));
+    var moyenne = data.groupes.reduce(function (s, g) { return s + num(g.moyenne); }, 0);
+    var mediane = data.nbMois ? num(data.mediane) : null;
     function cls(i) { return i === dernier ? ' class="cur"' : ''; }
 
-    var html = '<div class="rf-card" style="margin-top:8px"><div class="rf-muted">Total des dépenses</div><div class="rf-total">' +
-      totaux.map(function (t, i) {
-        return '<div' + cls(i) + '><span style="height:' + Math.max(t, 0) / maxTotal * 70 + 'px"></span>' +
-          '<div class="rf-muted">' + esc(labels[i]) + '</div><div>' + fmtEUR(t) + '</div></div>';
-      }).join('') + '</div>' +
+    var html = '<div class="rf-card" style="margin-top:8px"><div class="rf-muted">Total des dépenses</div>' +
+      rfTotaux(totaux, labels, moyenne, mediane, fmtEUR) +
       '<div class="aj-douze"><div class="rf-muted">Sur ' + esc(data.nbMois || parseInt(String(data.moyenneLabel).replace(/\D/g, ''), 10) || 12) + ' mois</div>' +
-      (data.nbMois ? '<div class="rf-row"><span>Médiane</span><strong>' + fmtEUR(data.mediane) + '</strong></div>' : '') +
-      '<div class="rf-row"><span>Moyenne</span><strong>' + fmtEUR(data.groupes.reduce(function (s, g) { return s + num(g.moyenne); }, 0)) + '</strong></div></div>' +
-      '</div>' +
+      (data.nbMois ? '<div class="rf-row aj-med-t"><span>Médiane</span><strong>' + fmtEUR(mediane) + '</strong></div>' : '') +
+      '<div class="rf-row aj-moy-t"><span>Moyenne</span><strong>' + fmtEUR(moyenne) + '</strong></div></div></div>' +
       '<div class="section-title">' + esc(data.moyenneLabel) + ' · trait = moyenne</div>';
 
     data.groupes.forEach(function (g) {

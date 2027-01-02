@@ -84,3 +84,15 @@
 /* Médiane et moyenne sur 12 mois */
 .aj-douze{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .aj-douze .rf-row{justify-content:space-between;margin-top:6px}
+
+/* Traits moyenne (plein) et médiane (pointillé) sur les barres de totaux */
+:root{--moy:#FFD60A;--med:#FF6B5E}
+:root[data-clair]{--moy:#8A6100;--med:#C0261B}
+.aj-zone{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.aj-zone u{position:absolute;left:-5px;right:-5px;height:0;margin-bottom:-1px;text-decoration:none}
+.aj-zone u.aj-moy{border-top:2px solid var(--moy)}
+.aj-zone u.aj-med{border-top:2px dashed var(--med)}
+.aj-douze .aj-moy-t,.aj-douze .aj-moy-t strong{color:var(--moy)}
+.aj-douze .aj-med-t,.aj-douze .aj-med-t strong{color:var(--med)}
+.aj-douze .rf-row span::before{content:'';display:inline-block;width:18px;margin-right:8px;vertical-align:middle;border-top:3px solid currentColor}
+.aj-douze .aj-med-t span::before{border-top-style:dashed}
