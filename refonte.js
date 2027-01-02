@@ -114,7 +114,9 @@
         return '<div' + cls(i) + '><span style="height:' + Math.max(t, 0) / maxTotal * 70 + 'px"></span>' +
           '<div class="rf-muted">' + esc(labels[i]) + '</div><div>' + fmtEUR(t) + '</div></div>';
       }).join('') + '</div>' +
-      (data.nbMois ? '<div class="rf-row aj-mediane"><span>Mois type (médiane sur ' + esc(data.nbMois) + ' mois)</span><strong>' + fmtEUR(data.mediane) + '</strong></div>' : '') +
+      '<div class="aj-douze"><div class="rf-muted">Sur ' + esc(data.nbMois || parseInt(String(data.moyenneLabel).replace(/\D/g, ''), 10) || 12) + ' mois</div>' +
+      (data.nbMois ? '<div class="rf-row"><span>Médiane</span><strong>' + fmtEUR(data.mediane) + '</strong></div>' : '') +
+      '<div class="rf-row"><span>Moyenne</span><strong>' + fmtEUR(data.groupes.reduce(function (s, g) { return s + num(g.moyenne); }, 0)) + '</strong></div></div>' +
       '</div>' +
       '<div class="section-title">' + esc(data.moyenneLabel) + ' · trait = moyenne</div>';
 

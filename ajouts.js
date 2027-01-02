@@ -76,7 +76,9 @@
         return '<div' + cls(i) + '><span style="height:' + Math.max(t, 0) / max * 70 + 'px"></span>' +
           '<div class="rf-muted">' + esc(labels[i]) + '</div><div>' + montant(t) + '</div></div>';
       }).join('') + '</div>' +
-      '<div class="rf-row aj-mediane"><span>Mois type (médiane sur ' + data.nbMois + ' mois)</span><strong>' + montant(data.mediane) + '</strong></div></div>' +
+      '<div class="aj-douze"><div class="rf-muted">Sur ' + data.nbMois + ' mois</div>' +
+      '<div class="rf-row"><span>Médiane</span><strong>' + montant(data.mediane) + '</strong></div>' +
+      '<div class="rf-row"><span>Moyenne</span><strong>' + montant(data.groupes.reduce(function (s, g) { return s + num(g.moyenne); }, 0)) + '</strong></div></div></div>' +
       '<div class="section-title">Par support · moy. sur ' + data.nbMois + ' mois</div>';
 
     data.groupes.forEach(function (g) {
