@@ -69,3 +69,15 @@
 #aj-resume{font-size:12.5px;color:var(--paper-dim);margin-top:8px}
 #aj-resume strong{color:var(--paper)}
 #budget-container[hidden],#epargne-container[hidden]{display:none}
+
+/* Jauge de liberté financière */
+.aj-fire{margin:14px 24px 6px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--ink-2)}
+.aj-fire .section-title{margin:0;padding:0}
+.aj-fire-pct{font:600 34px 'Fraunces',serif;color:var(--brass);margin:8px 0}
+.aj-fire-jauge{height:12px;border-radius:99px;background:var(--ink-3);overflow:hidden}
+.aj-fire-jauge b{display:block;height:100%;border-radius:99px;background:var(--brass)}
+.aj-fire-ligne{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font:500 12px 'IBM Plex Mono',monospace;color:var(--paper-dim)}
+.aj-fire p{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--paper)}
+.aj-fire p.aj-fire-sec{margin-top:4px;font-size:12px;color:var(--paper-dim)}
+.aj-fire .aj-fire-choix{margin:12px 0 0}
+.aj-fire .aj-fire-choix button{font-size:12px;padding:8px 4px}

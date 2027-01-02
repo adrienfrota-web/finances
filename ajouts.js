@@ -9,6 +9,44 @@
   }
   function bloc(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
 
+  // ================= LIBERTÉ FINANCIÈRE (onglet Objectifs) =================
+  var boiteFire = bloc('<div id="fire-container"></div>');
+  var roadmap = document.getElementById('roadmap-container');
+  roadmap.parentNode.insertBefore(boiteFire, roadmap);
+  var fireChoix = 'MODÉRÉ', fireDonnees = null;
+
+  function renderFire() {
+    var d = fireDonnees, s = d.scenarios.filter(function (x) { return x.nom === fireChoix; })[0] || d.scenarios[0];
+    if (!s) { boiteFire.innerHTML = ''; return; }
+    var pct = parseFloat(String(s.progression).replace(/\s|%/g, '').replace(',', '.'));
+    var largeur = isNaN(pct) ? 0 : Math.max(0, Math.min(100, pct));
+    boiteFire.innerHTML = '<div class="rf-card aj-fire">' +
+      '<div class="section-title">🔥 Liberté financière</div>' +
+      '<div class="aj-fire-pct">' + esc(s.progression) + '</div>' +
+      '<div class="aj-fire-jauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + largeur + '"><b style="width:' + largeur + '%"></b></div>' +
+      '<div class="aj-fire-ligne"><span>' + esc(d.capitalActuel) + '</span><span>objectif ' + esc(s.capital) + '</span></div>' +
+      '<p>Rente visée <strong>' + esc(d.rente) + ' / mois</strong>, atteinte vers <strong>' + esc(s.date) + '</strong> (taux de retrait ' + esc(s.taux) + ').</p>' +
+      '<p class="aj-fire-sec">Aujourd\'hui : rente estimée ' + esc(d.renteActuelle) + ' / mois · épargne retenue ' + esc(d.epargne) + ' / mois</p>' +
+      '<div class="aj-bascule aj-fire-choix" role="group" aria-label="Scénario">' + d.scenarios.map(function (x) {
+        return '<button type="button" aria-pressed="' + (x === s) + '" data-nom="' + esc(x.nom) + '">' + esc(x.nom.charAt(0) + x.nom.slice(1).toLowerCase()) + '</button>';
+      }).join('') + '</div></div>';
+  }
+  boiteFire.onclick = function (e) {
+    var b = e.target.closest('button[data-nom]');
+    if (b) { fireChoix = b.dataset.nom; renderFire(); }
+  };
+  function chargerFire() {
+    var cache = cacheGet_('finances_fire');
+    if (cache) { fireDonnees = cache; renderFire(); }
+    apiGet('getLiberteFinanciere').then(function (data) {
+      fireDonnees = data; renderFire(); cacheSet_('finances_fire', data);
+    }).catch(function (err) {
+      if (!cache) boiteFire.innerHTML = '<div class="roadmap-empty">' + messageErreur(err) + '</div>';
+    });
+  }
+  var navOrigine = navTo;
+  navTo = function (ecran, btn) { navOrigine(ecran, btn); if (ecran === 'screen-objectifs') chargerFire(); };
+
   // ================= ÉPARGNE (onglet Budget) =================
   var boiteDep = document.getElementById('budget-container');
   var boiteEpa = bloc('<div id="epargne-container" hidden></div>');

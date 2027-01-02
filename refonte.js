@@ -1,27 +1,35 @@
 // Refonte visuelle : chargé APRÈS app.js, remplace uniquement l'affichage.
 // Aucune écriture ni appel API supplémentaire.
 (function () {
-  // ---------- THÈME sombre / clair / forêt, mémorisé sur le téléphone ----------
-  var racine = document.documentElement, boutonTheme = document.getElementById('theme-btn');
-  var THEMES = [
-    { id: 'sombre', bouton: '🌙 Sombre', barre: '#05070f' },
-    { id: 'clair', bouton: '☀️ Clair', barre: '#E8DDC8' },
-    { id: 'foret', bouton: '🌲 Forêt', barre: '#10231B' }
-  ];
-  var actuel = 0;
-  function appliquerTheme(i) {
-    actuel = i;
-    if (i) racine.setAttribute('data-theme', THEMES[i].id); else racine.removeAttribute('data-theme');
-    // Le bouton annonce le thème suivant
-    boutonTheme.textContent = THEMES[(i + 1) % THEMES.length].bouton;
-    document.querySelector('meta[name="theme-color"]').content = THEMES[i].barre;
+  // ---------- THÈME : menu de choix (liste dans themes.js), mémorisé sur le téléphone ----------
+  var boutonTheme = document.getElementById('theme-btn');
+  boutonTheme.textContent = '🎨 Thème';
+  boutonTheme.setAttribute('aria-haspopup', 'dialog');
+
+  function ouvrirThemes() {
+    var actuel = document.documentElement.getAttribute('data-theme') || 'sombre';
+    var voile = document.createElement('div');
+    voile.className = 'th-voile';
+    voile.innerHTML = '<div class="th-feuille" role="dialog" aria-modal="true" aria-label="Choisir un thème"><div class="th-titre">Choisir un thème</div><div class="th-grille">' +
+      THEMES.map(function (t) {
+        return '<button type="button" class="th-choix" data-id="' + t.id + '" aria-pressed="' + (t.id === actuel) + '">' +
+          '<span class="th-apercu" style="background:' + t.fond + '"><i style="background:' + t.carte + '"></i><i style="background:' + t.accent + '"></i></span>' +
+          '<span>' + t.nom + '</span></button>';
+      }).join('') + '</div><button type="button" class="th-fermer">Fermer</button></div>';
+    function fermer() { voile.remove(); document.removeEventListener('keydown', clavier); boutonTheme.focus(); }
+    function clavier(e) { if (e.key === 'Escape') fermer(); }
+    voile.onclick = function (e) {
+      var choix = e.target.closest('.th-choix');
+      if (choix) {
+        var t = appliquerTheme(choix.dataset.id);
+        try { localStorage.setItem('finances_theme', t.id); } catch (err) {}
+        fermer();
+      } else if (e.target === voile || e.target.closest('.th-fermer')) fermer();
+    };
+    document.addEventListener('keydown', clavier);
+    document.body.appendChild(voile);
   }
-  boutonTheme.onclick = function () {
-    appliquerTheme((actuel + 1) % THEMES.length);
-    try { localStorage.setItem('finances_theme', THEMES[actuel].id); } catch (e) {}
-  };
-  var initial = racine.getAttribute('data-theme');
-  appliquerTheme(Math.max(0, THEMES.map(function (t) { return t.id; }).indexOf(initial)));
+  boutonTheme.onclick = ouvrirThemes;
 
   var COULEURS = ['#C9A227','#6FA287','#E2725B','#7F9BE0','#B48AD9','#5FB7C4','#D98CA6','#A3B86C','#8E94AD',
     '#E0A458','#4E9A8E','#B5655A','#5C6FB8','#D9D27A','#9C6B9E'];
