@@ -113,7 +113,9 @@
       totaux.map(function (t, i) {
         return '<div' + cls(i) + '><span style="height:' + Math.max(t, 0) / maxTotal * 70 + 'px"></span>' +
           '<div class="rf-muted">' + esc(labels[i]) + '</div><div>' + fmtEUR(t) + '</div></div>';
-      }).join('') + '</div></div>' +
+      }).join('') + '</div>' +
+      (data.nbMois ? '<div class="rf-row aj-mediane"><span>Mois type (médiane sur ' + esc(data.nbMois) + ' mois)</span><strong>' + fmtEUR(data.mediane) + '</strong></div>' : '') +
+      '</div>' +
       '<div class="section-title">' + esc(data.moyenneLabel) + ' · trait = moyenne</div>';
 
     data.groupes.forEach(function (g) {
