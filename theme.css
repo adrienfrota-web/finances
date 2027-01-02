@@ -60,7 +60,8 @@
   --axe:#76513A; --axe-fort:#E3AE6F; --nav-fond:rgba(59,38,27,.95); --fab-ombre:rgba(0,0,0,.5);
 }
 
-:root[data-theme="orange"]{color-scheme:dark;--ink:#6E2F0C;--ink-2:#833B12;--ink-3:#9A4A1C;--brass:#FFC061;--brass-soft:#E89F3F;--sage:#C5EBC0;--coral:#FFD0C4;--paper:#FFF4E8;--paper-dim:#F5D3B8;--line:rgba(255,244,232,.16);--bord:var(--line);--chip-actif:#A6521F;--sur-accent:#5A2508;--indice:#C08660;--axe:#B0622F;--axe-fort:#FFC061;--nav-fond:rgba(131,59,18,.96);--fab-ombre:rgba(0,0,0,.45)}
+:root[data-theme="anthracite"]{color-scheme:dark;--ink:#17181B;--ink-2:#222429;--ink-3:#31343B;--brass:#FF8A3D;--brass-soft:#C96C30;--sage:#8FCBA4;--coral:#FF9C90;--paper:#F4F2EF;--paper-dim:#ABA7A2;--line:rgba(244,242,239,.11);--bord:var(--line);--chip-actif:#4A3325;--sur-accent:#17181B;--indice:#6B6864;--axe:#4A4D55;--axe-fort:#FF8A3D;--nav-fond:rgba(34,36,41,.96);--fab-ombre:rgba(0,0,0,.5)}
+:root[data-theme="terracotta"]{color-scheme:dark;--ink:#3A221C;--ink-2:#4A2D25;--ink-3:#5D3B30;--brass:#F0A878;--brass-soft:#C98560;--sage:#B4D6AE;--coral:#FFB4A6;--paper:#FAEDE6;--paper-dim:#D5B8AC;--line:rgba(250,237,230,.13);--bord:var(--line);--chip-actif:#6E4133;--sur-accent:#3A221C;--indice:#90685B;--axe:#85584A;--axe-fort:#F0A878;--nav-fond:rgba(74,45,37,.96);--fab-ombre:rgba(0,0,0,.45)}
 :root[data-theme="abricot"]{color-scheme:light;--ink:#FBE7D2;--ink-2:#FFF6EC;--ink-3:#F2D3B2;--brass:#A94800;--brass-soft:#8A3A00;--sage:#33663F;--coral:#A8321F;--paper:#331C0C;--paper-dim:#6F5240;--line:rgba(51,28,12,.13);--bord:#EFD3B5;--chip-actif:#FFDDB5;--sur-accent:#FFF6EC;--indice:#B8977C;--axe:#E5BC93;--axe-fort:#C85A08;--nav-fond:rgba(255,246,236,.95);--fab-ombre:rgba(169,72,0,.45)}
 
 /* Règles communes à tous les thèmes autres que le bleu nuit */

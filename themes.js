@@ -8,10 +8,12 @@ window.THEMES = [
   { id: 'sauge', nom: '🌿 Sauge', fond: '#E3EBDD', carte: '#F5F8F1', accent: '#3F6138', clair: true },
   { id: 'sable', nom: '🏜️ Sable', fond: '#EBDCC0', carte: '#F7EEDB', accent: '#8A4B16', clair: true },
   { id: 'chocolat', nom: '🍫 Chocolat', fond: '#2B1A12', carte: '#3B261B', accent: '#E3AE6F' },
-  { id: 'orange', nom: '🍊 Orange brûlé', fond: '#6E2F0C', carte: '#833B12', accent: '#FFC061' },
+  { id: 'anthracite', nom: '🔶 Anthracite et orange', fond: '#17181B', carte: '#222429', accent: '#FF8A3D' },
+  { id: 'terracotta', nom: '🏺 Terracotta doux', fond: '#3A221C', carte: '#4A2D25', accent: '#F0A878' },
   { id: 'abricot', nom: '🍑 Abricot', fond: '#FBE7D2', carte: '#FFF6EC', accent: '#A94800', clair: true }
 ];
 window.appliquerTheme = function (id) {
+  if (id === 'orange') id = 'anthracite';
   var t = THEMES.filter(function (x) { return x.id === id; })[0] || THEMES[0];
   var r = document.documentElement;
   if (t.id === 'sombre') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', t.id);
