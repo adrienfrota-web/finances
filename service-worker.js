@@ -1,4 +1,4 @@
-const CACHE_NAME = 'finances-cache-v15';
+const CACHE_NAME = 'finances-cache-v16';
 const FICHIERS_A_METTRE_EN_CACHE = [
   './',
   './index.html',
@@ -10,8 +10,8 @@ const FICHIERS_A_METTRE_EN_CACHE = [
   './ajouts.js',
   './app.js',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './icon-foyer-192.png',
+  './icon-foyer-512.png'
 ];
 
 self.addEventListener('install', function(event) {
