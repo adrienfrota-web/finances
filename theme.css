@@ -52,12 +52,12 @@
   --axe:#C6AD80; --axe-fort:#8A4B16; --nav-fond:rgba(247,238,219,.95); --fab-ombre:rgba(138,75,22,.45);
 }
 :root[data-theme="chocolat"]{
-  color-scheme:light;
-  --ink:#F5EEE4; --ink-2:#FFFFFF; --ink-3:#E8DCCB;
-  --brass:#5C3A26; --brass-soft:#452B1C; --sage:#3E6645; --coral:#9E3B28;
-  --paper:#2B1B12; --paper-dim:#6E594B; --line:rgba(43,27,18,.12);
-  --bord:#E6D9C8; --chip-actif:#EDDDC8; --sur-accent:#FFFFFF; --indice:#AD9A8B;
-  --axe:#D3C1AC; --axe-fort:#5C3A26; --nav-fond:rgba(255,255,255,.95); --fab-ombre:rgba(92,58,38,.45);
+  color-scheme:dark;
+  --ink:#2B1A12; --ink-2:#3B261B; --ink-3:#4F3526;
+  --brass:#E3AE6F; --brass-soft:#BB8850; --sage:#9DC8A0; --coral:#F2937B;
+  --paper:#F7ECE1; --paper-dim:#C6AE9C; --line:rgba(247,236,225,.12);
+  --bord:var(--line); --chip-actif:#634129; --sur-accent:#2B1A12; --indice:#80624F;
+  --axe:#76513A; --axe-fort:#E3AE6F; --nav-fond:rgba(59,38,27,.95); --fab-ombre:rgba(0,0,0,.5);
 }
 
 /* Règles communes à tous les thèmes autres que le bleu nuit */

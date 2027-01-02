@@ -7,7 +7,7 @@ window.THEMES = [
   { id: 'canard', nom: '🦆 Porcelaine et canard', fond: '#E6EEEE', carte: '#F8FBFB', accent: '#0F5E66', clair: true },
   { id: 'sauge', nom: '🌿 Sauge', fond: '#E3EBDD', carte: '#F5F8F1', accent: '#3F6138', clair: true },
   { id: 'sable', nom: '🏜️ Sable', fond: '#EBDCC0', carte: '#F7EEDB', accent: '#8A4B16', clair: true },
-  { id: 'chocolat', nom: '🍫 Chocolat et crème', fond: '#F5EEE4', carte: '#FFFFFF', accent: '#5C3A26', clair: true }
+  { id: 'chocolat', nom: '🍫 Chocolat', fond: '#2B1A12', carte: '#3B261B', accent: '#E3AE6F' }
 ];
 window.appliquerTheme = function (id) {
   var t = THEMES.filter(function (x) { return x.id === id; })[0] || THEMES[0];
